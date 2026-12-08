@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased;
+    font-feature-settings: "tnum" on, "lnum" on;
+  }
+}
+
+.mpr-table {
+  @apply w-full border-collapse text-xs sm:text-sm;
+}
+
+.mpr-table th,
+.mpr-table td {
+  @apply border border-slate-300 px-2 py-1.5;
+}
+
+.mpr-table thead th {
+  @apply bg-maroon-800 text-white font-semibold text-center;
+}
+
+.mpr-input {
+  @apply w-full rounded border border-slate-300 bg-amber-50/70 px-2 py-1 text-right text-xs sm:text-sm font-medium text-slate-900 focus:border-maroon-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-maroon-700;
+}
+
+.mpr-input-text {
+  @apply w-full rounded border border-slate-300 bg-amber-50/70 px-2 py-1 text-left text-xs sm:text-sm text-slate-900 focus:border-maroon-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-maroon-700;
+}
+
+.mpr-readonly {
+  @apply bg-slate-100 text-slate-800 font-semibold text-right tabular-nums;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .mpr-table th,
+  .mpr-table td {
+    border: 1px solid #334155 !important;
+    padding: 3px 5px !important;
+    font-size: 10px !important;
+  }
+  .mpr-table thead th {
+    background-color: #74162e !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

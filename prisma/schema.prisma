@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ReportStatus {
+  DRAFT
+  COMPLETED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Report {
+  id            String       @id @default(cuid())
+  month         Int
+  year          Int
+  financialYear String
+  status        ReportStatus @default(DRAFT)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  data          ReportData?
+
+  @@unique([month, year])
+  @@index([financialYear])
+  @@index([year, month])
+}
+
+model ReportData {
+  id              String   @id @default(cuid())
+  reportId        String   @unique
+  report          Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  openingBalances Json
+  financialData   Json
+  physicalData    Json
+  trainingData    Json
+  budgetData      Json
+  staffData       Json
+  machineData     Json
+  textSections    Json
+  nsqfData        Json
+  placementData   Json
+  calculatedData  Json
+  warnings        Json
+  updatedAt       DateTime @updatedAt
+}
